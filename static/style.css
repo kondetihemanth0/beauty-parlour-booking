@@ -399,3 +399,79 @@ a:hover {
         padding-right: 15px;
     }
 }
+
+/* SITE FOOTER */
+
+.site-footer {
+    background: linear-gradient(135deg, #3c1248 0%, #5e1548 55%, #7b1647 100%);
+    color: rgba(255, 255, 255, 0.85);
+    border-top: 3px solid var(--gold);
+}
+
+.footer-logo {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, #e86b5e, #c2255c);
+    color: var(--white);
+    font-size: 1.35rem;
+    flex-shrink: 0;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+}
+
+.footer-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.55rem;
+    font-weight: 700;
+    color: var(--white);
+    line-height: 1.1;
+}
+
+.footer-subtitle {
+    font-size: 0.7rem;
+    letter-spacing: 0.16em;
+    color: var(--peach);
+    font-weight: 700;
+}
+
+.footer-desc,
+.footer-text {
+    font-size: 0.92rem;
+    color: rgba(255, 255, 255, 0.80);
+}
+
+.footer-heading {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.3rem;
+    color: var(--white);
+    margin-bottom: 12px;
+}
+
+.footer-links li {
+    margin-bottom: 6px;
+}
+
+.site-footer a {
+    color: rgba(255, 255, 255, 0.82);
+    text-decoration: none;
+    transition: color 0.2s ease;
+}
+
+.site-footer a:hover {
+    color: var(--peach);
+}
+
+.footer-highlight {
+    font-size: 0.9rem;
+    color: #f3c677;
+    font-weight: 700;
+}
+
+.footer-bottom {
+    border-top: 1px solid rgba(255, 255, 255, 0.15);
+    font-size: 0.85rem;
+    color: rgba(255, 255, 255, 0.65);
+}

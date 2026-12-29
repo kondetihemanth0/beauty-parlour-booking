@@ -11,5 +11,45 @@
 {% if session.uid or session.aid %}<form method="post" action="/logout"><input type="hidden" name="csrf_token" value="{{csrf_token()}}"><button class="nav-link btn btn-link">Logout</button></form>{% endif %}
 </div></div></div></nav>
 <main class="container py-4">{% for c,m in get_flashed_messages(with_categories=true) %}<div class="alert alert-{{c}}">{{m}}</div>{% endfor %}{% block body %}{% endblock %}</main>
-<footer>Glow Studio · +91 90000 00000 · support@example.com</footer>
+<footer class="site-footer mt-5">
+  <div class="container py-5">
+    <div class="row g-4">
+      <div class="col-lg-4 col-md-6">
+        <div class="footer-brand d-flex align-items-center gap-3 mb-3">
+          <span class="footer-logo">✿</span>
+          <div>
+            <div class="footer-title">Glow Studio</div>
+            <div class="footer-subtitle">BEAUTY PARLOUR</div>
+          </div>
+        </div>
+        <p class="footer-desc mb-0">Your neighbourhood luxury parlour for hair, skin, makeup and bridal beauty. Look radiant, feel confident — every single visit.</p>
+      </div>
+      <div class="col-lg-2 col-md-6">
+        <h5 class="footer-heading">Quick Links</h5>
+        <ul class="footer-links list-unstyled mb-0">
+          <li><a href="/services">Our Services</a></li>
+          <li><a href="/book">Book a Slot</a></li>
+          <li><a href="/history">Booking History</a></li>
+          <li><a href="/about">About Us</a></li>
+          <li><a href="/help">Help &amp; Support</a></li>
+        </ul>
+      </div>
+      <div class="col-lg-3 col-md-6">
+        <h5 class="footer-heading">Opening Hours</h5>
+        <p class="footer-text mb-1">Mon – Sat: 9:00 AM – 6:00 PM</p>
+        <p class="footer-text mb-2">Sunday: 10:00 AM – 4:00 PM</p>
+        <p class="footer-highlight mb-0">Walk-ins welcome, slots fill fast!</p>
+      </div>
+      <div class="col-lg-3 col-md-6">
+        <h5 class="footer-heading">Contact</h5>
+        <p class="footer-text mb-1">221 Rose Arcade, MG Road</p>
+        <p class="footer-text mb-1">Phone: +91 90000 00000</p>
+        <p class="footer-text mb-0">Email: <a href="mailto:support@example.com">support@example.com</a></p>
+      </div>
+    </div>
+    <div class="footer-bottom mt-4 pt-3 text-center">
+      &copy; 2026 Glow Studio Beauty Parlour. All rights reserved.
+    </div>
+  </div>
+</footer>
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script></body></html>
