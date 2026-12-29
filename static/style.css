@@ -1,0 +1,401 @@
+
+/* ==========================================
+   BEAUTY PARLOUR BOOKING SYSTEM
+   COMPLETE UPDATED CSS
+========================================== */
+
+/* THEME COLORS */
+
+:root {
+    --plum: #4a1942;
+    --rose: #c2255c;
+    --peach: #ffd9c7;
+    --gold: #b8892b;
+    --cream: #fff8f5;
+    --white: #ffffff;
+    --text: #321c2e;
+    --muted: #806b79;
+    --light-pink: #fff0f3;
+    --shadow: 0 5px 18px rgba(74,25,66,0.10);
+}
+
+/* GENERAL */
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    background: var(--cream);
+    color: var(--text);
+    font-family: 'Nunito Sans', sans-serif;
+    line-height: 1.6;
+}
+
+h1, h2, h3, h4, h5 {
+    font-family: 'Cormorant Garamond', serif;
+    color: var(--plum);
+    font-weight: 700;
+}
+
+h1 {
+    font-size: 2.8rem;
+}
+
+h2 {
+    font-size: 2rem;
+}
+
+h3 {
+    font-size: 1.35rem;
+}
+
+/* NAVIGATION */
+
+.navbar {
+    background: var(--plum);
+    border-bottom: 4px solid var(--gold);
+    padding: 12px 25px;
+}
+
+.navbar-brand {
+    color: var(--peach) !important;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.8rem;
+}
+
+.nav-link {
+    color: var(--white) !important;
+    margin: 0 8px;
+}
+
+.nav-link:hover {
+    color: var(--peach) !important;
+}
+
+/* BUTTONS */
+
+.btn-glow {
+    background: var(--rose);
+    color: var(--white);
+    border: none;
+    border-radius: 30px;
+    padding: 8px 18px;
+    transition: 0.3s ease;
+}
+
+.btn-glow:hover {
+    background: var(--plum);
+    color: var(--white);
+    transform: translateY(-2px);
+    box-shadow: var(--shadow);
+}
+
+/* MAIN CONTAINER */
+
+.container {
+    padding-top: 20px;
+    padding-bottom: 20px;
+}
+
+/* HERO SECTION */
+
+.mirror {
+    width: 100%;
+    height: 420px;
+
+    background-image:
+        linear-gradient(
+            rgba(74,25,66,0.05),
+            rgba(74,25,66,0.05)
+        ),
+        url("/static/images/hero.jpg");
+
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+
+    border: 5px double var(--gold);
+    border-radius: 200px 200px 10px 10px;
+
+    box-shadow: var(--shadow);
+}
+
+/* SERVICE GRID */
+
+.row {
+    row-gap: 20px;
+}
+
+/* SERVICE CARD */
+
+.service {
+    background: var(--white);
+    border: 1px solid var(--peach);
+    border-radius: 55px 55px 15px 15px;
+    padding: 10px;
+    height: 100%;
+    overflow: hidden;
+
+    box-shadow: 0 3px 12px rgba(74,25,66,0.06);
+
+    transition: all 0.3s ease;
+}
+
+.service:hover {
+    transform: translateY(-5px);
+    border-color: var(--gold);
+    box-shadow: var(--shadow);
+}
+
+/* SERVICE IMAGES */
+
+.photo {
+    width: 100%;
+    height: 210px;
+
+    background-color: var(--peach);
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+
+    border-radius: 180px 180px 12px 12px;
+
+    margin-bottom: 12px;
+
+    transition: transform 0.4s ease;
+}
+
+.service:hover .photo {
+    transform: scale(1.02);
+}
+
+/* SERVICE CONTENT */
+
+.service-content {
+    padding: 3px 5px 5px;
+}
+
+.service h3 {
+    font-size: 1.35rem;
+    margin-bottom: 5px;
+}
+
+.service p {
+    font-size: 0.9rem;
+    color: var(--muted);
+    margin-bottom: 10px;
+}
+
+/* SERVICE PRICE AND BOOK BUTTON */
+
+.service-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+}
+
+.service-footer strong {
+    color: var(--plum);
+    font-size: 1rem;
+}
+
+/* OFFERS AND PACKAGES */
+
+.offer,
+.package {
+    background: var(--white);
+    border: 1px solid var(--peach);
+    border-radius: 12px;
+    padding: 18px;
+    margin-bottom: 15px;
+    box-shadow: var(--shadow);
+}
+
+/* CUSTOMER REVIEWS */
+
+.review {
+    background: var(--white);
+    border: 1px solid var(--peach);
+    border-radius: 12px;
+    padding: 18px;
+    margin-bottom: 15px;
+}
+
+.review p {
+    color: var(--muted);
+    font-style: italic;
+}
+
+/* FORMS */
+
+.panel {
+    background: var(--white);
+    border: 1px solid var(--peach);
+    border-radius: 15px;
+    padding: 25px;
+    box-shadow: var(--shadow);
+}
+
+.narrow {
+    max-width: 520px;
+    margin: auto;
+}
+
+label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 600;
+}
+
+.form-control,
+.form-select {
+    border: 1px solid var(--peach);
+    border-radius: 10px;
+    padding: 10px 14px;
+}
+
+.form-control:focus,
+.form-select:focus {
+    border-color: var(--rose);
+    box-shadow: 0 0 0 0.2rem rgba(194,37,92,0.12);
+}
+
+/* TABLES */
+
+.table {
+    background: var(--white);
+    border-radius: 10px;
+    overflow: hidden;
+    vertical-align: middle;
+}
+
+.table thead {
+    background: var(--plum);
+    color: var(--white);
+}
+
+.table th,
+.table td {
+    padding: 12px;
+}
+
+.table tbody tr:hover {
+    background: var(--light-pink);
+}
+
+/* ALERTS */
+
+.alert {
+    border-radius: 12px;
+    padding: 12px 18px;
+    margin-bottom: 15px;
+}
+
+/* FOOTER */
+
+footer {
+    background: var(--plum);
+    color: var(--peach);
+    text-align: center;
+    padding: 25px;
+    margin-top: 40px;
+}
+
+/* LINKS */
+
+a {
+    transition: 0.3s ease;
+}
+
+a:hover {
+    color: var(--rose);
+}
+
+/* TABLET RESPONSIVE */
+
+@media (max-width: 992px) {
+
+    h1 {
+        font-size: 2.3rem;
+    }
+
+    .mirror {
+        height: 350px;
+    }
+
+    .photo {
+        height: 190px;
+    }
+}
+
+/* MOBILE RESPONSIVE */
+
+@media (max-width: 768px) {
+
+    h1 {
+        font-size: 2rem;
+    }
+
+    h2 {
+        font-size: 1.7rem;
+    }
+
+    .mirror {
+        height: 300px;
+        margin-top: 20px;
+    }
+
+    .photo {
+        height: 200px;
+    }
+
+    .service {
+        margin-bottom: 10px;
+    }
+
+    .panel {
+        padding: 15px;
+    }
+
+    .navbar {
+        padding: 10px;
+    }
+}
+
+/* SMALL MOBILE */
+
+@media (max-width: 576px) {
+
+    h1 {
+        font-size: 1.8rem;
+    }
+
+    h2 {
+        font-size: 1.5rem;
+    }
+
+    .mirror {
+        height: 250px;
+    }
+
+    .photo {
+        height: 190px;
+    }
+
+    .service {
+        border-radius: 40px 40px 12px 12px;
+    }
+
+    .btn-glow {
+        padding: 7px 14px;
+    }
+
+    .container {
+        padding-left: 15px;
+        padding-right: 15px;
+    }
+}

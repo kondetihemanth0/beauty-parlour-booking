@@ -1,0 +1,43 @@
+
+<div class="row g-4">
+
+    {% for s in services %}
+
+    <div class="col-12 col-sm-6 col-lg-4">
+
+        <article class="service h-100">
+
+            <!-- Service Image -->
+            <div class="photo"
+                 style="background-image: url('{{ s.image }}');"
+                 role="img"
+                 aria-label="{{ s.name }}">
+            </div>
+
+            <!-- Service Details -->
+            <div class="service-content">
+
+                <h3>{{ s.name }}</h3>
+
+                <p>{{ s.description }}</p>
+
+                <div class="service-footer">
+
+                    <strong>₹{{ s.price }}</strong>
+
+                    <a href="{{ url_for('book', service_id=s.id) }}"
+                       class="btn btn-glow btn-sm">
+                        Book
+                    </a>
+
+                </div>
+
+            </div>
+
+        </article>
+
+    </div>
+
+    {% endfor %}
+
+</div>

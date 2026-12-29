@@ -1,0 +1,4 @@
+{% extends "base.html" %}{% block body %}<section class="row align-items-center g-4 mb-5"><div class="col-md-7"><h1 class="display-3">Welcome, {{u.name.split()[0] if u is defined and u else 'there'}}. Your glow starts here.</h1><p class="lead">Hair, skin, bridal and mehendi care from a friendly ladies' salon.</p><a class="btn btn-glow btn-lg" href="/book">Book Slots</a></div><div class="col-md-5"><div class="mirror" role="img" aria-label="Woman with makeup"></div></div></section>
+<h2>Popular services</h2>{% include "cards.html" %}<p class="mt-3"><a href="/services">See all services and prices</a></p>
+<h2 class="mt-5">Offers and packages</h2><div class="panel">Bridal package: makeup, mehendi and saree draping. Pamper package: facial, manicure, pedicure and hair spa for ₹3500.</div>
+<h2 class="mt-5">Customer reviews</h2><div class="panel"><em>Sample text, replace with real reviews:</em> “Lovely service and on time.”</div>{% endblock %}
