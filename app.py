@@ -53,11 +53,17 @@ else:
         "sqlite:///" + os.path.join(app.instance_path, "parlour.db").replace("\\", "/")
     )
 
-# Support older PostgreSQL connection URL format
+# Support older PostgreSQL connection URL format and force psycopg2 driver
 if database_url.startswith("postgres://"):
     database_url = database_url.replace(
         "postgres://",
+        "postgresql+psycopg2://",
+        1
+    )
+elif database_url.startswith("postgresql://"):
+    database_url = database_url.replace(
         "postgresql://",
+        "postgresql+psycopg2://",
         1
     )
 
