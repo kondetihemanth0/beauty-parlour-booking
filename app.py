@@ -640,20 +640,36 @@ def book(u):
         try:
             day = date.fromisoformat(f["date"])
             start = int(f["start"])
-            sid = int(f["service"])
+            raw_sids = f.getlist("services") or ([f["service"]] if f.get("service") else [])
+            sids = list(dict.fromkeys(int(x) for x in raw_sids))
 
         except (KeyError, ValueError):
             day = None
+            sids = []
 
-        s = db.session.get(Service, sid) if day else None
+        selected = (
+            [db.session.get(Service, x) for x in sids]
+            if day and sids else []
+        )
+        selected = [x for x in selected if x and x.active]
 
-        if not d or not s or not s.active or start not in free(day):
+        if not d or not selected or len(selected) != len(sids) or start not in free(day):
             flash(
-                "Check every field. The slot may have just been taken.",
+                "Check every field. Select at least one service and an available slot.",
                 "danger"
             )
 
         else:
+            s = selected[0]
+            user_msg = f.get("message", "").strip()
+            if len(selected) > 1:
+                names = ", ".join(x.name for x in selected)
+                total = sum(x.price for x in selected)
+                prefix = f"Services: {names} (Total: ₹{total})"
+                full_msg = f"{prefix} | {user_msg}" if user_msg else prefix
+            else:
+                full_msg = user_msg
+
             b = Booking(
                 user_id=u.id,
                 service_id=s.id,
@@ -662,7 +678,7 @@ def book(u):
                 phone=u.phone,
                 date=day,
                 start=start,
-                message=f.get("message", "")[:500]
+                message=full_msg[:500]
             )
 
             set_status(b, "Pending")

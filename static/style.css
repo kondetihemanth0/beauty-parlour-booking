@@ -475,3 +475,195 @@ a:hover {
     font-size: 0.85rem;
     color: rgba(255, 255, 255, 0.65);
 }
+
+/* 3D VISUALS & DEPTH */
+
+main.container {
+    perspective: 1200px;
+}
+
+.navbar {
+    box-shadow: 0 8px 24px rgba(74, 25, 66, 0.25);
+}
+
+.mirror {
+    transform-style: preserve-3d;
+    box-shadow:
+        0 18px 40px rgba(74, 25, 66, 0.22),
+        0 4px 12px rgba(184, 137, 43, 0.20),
+        inset 0 0 24px rgba(255, 255, 255, 0.25);
+    transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.45s ease;
+}
+
+.mirror:hover {
+    transform: translateY(-6px) rotateX(2deg) rotateY(-2deg);
+    box-shadow:
+        0 26px 52px rgba(74, 25, 66, 0.28),
+        0 8px 18px rgba(184, 137, 43, 0.28);
+}
+
+.service {
+    transform-style: preserve-3d;
+    background: linear-gradient(165deg, #ffffff 0%, #fff7f9 100%);
+    box-shadow:
+        0 10px 24px rgba(74, 25, 66, 0.10),
+        0 2px 6px rgba(184, 137, 43, 0.10);
+    transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease, border-color 0.35s ease;
+}
+
+.service:hover {
+    transform: translateY(-10px) rotateX(3deg) scale(1.015);
+    box-shadow:
+        0 22px 42px rgba(74, 25, 66, 0.18),
+        0 6px 14px rgba(194, 37, 92, 0.14);
+}
+
+.panel {
+    background: linear-gradient(160deg, rgba(255, 255, 255, 0.98) 0%, rgba(255, 244, 247, 0.96) 100%);
+    border: 1px solid rgba(184, 137, 43, 0.28);
+    border-radius: 18px;
+    box-shadow:
+        0 12px 28px rgba(74, 25, 66, 0.10),
+        0 3px 8px rgba(74, 25, 66, 0.06),
+        inset 0 1px 0 rgba(255, 255, 255, 0.9);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.panel:hover {
+    transform: translateY(-4px);
+    box-shadow:
+        0 18px 36px rgba(74, 25, 66, 0.15),
+        0 4px 12px rgba(184, 137, 43, 0.15);
+}
+
+.btn-glow {
+    background: linear-gradient(145deg, #d6336c, #a61e4d);
+    box-shadow:
+        0 6px 0 #7a1438,
+        0 10px 20px rgba(194, 37, 92, 0.28);
+    transition: transform 0.18s ease, box-shadow 0.18s ease, background 0.25s ease;
+}
+
+.btn-glow:hover {
+    background: linear-gradient(145deg, #5e1f54, #3d1236);
+    transform: translateY(-2px);
+    box-shadow:
+        0 8px 0 #290b24,
+        0 14px 24px rgba(74, 25, 66, 0.32);
+}
+
+.btn-glow:active {
+    transform: translateY(3px);
+    box-shadow:
+        0 2px 0 #290b24,
+        0 4px 10px rgba(74, 25, 66, 0.22);
+}
+
+/* 3D ANIMATED BACKGROUND CANVAS */
+
+#bg-3d {
+    position: fixed;
+    inset: 0;
+    width: 100vw;
+    height: 100vh;
+    z-index: 0;
+    pointer-events: none;
+}
+
+.navbar,
+main.container,
+.site-footer {
+    position: relative;
+    z-index: 1;
+}
+
+@keyframes fadeUp3D {
+    from {
+        opacity: 0;
+        transform: translateY(18px) rotateX(6deg);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) rotateX(0deg);
+    }
+}
+
+.service,
+.panel,
+.mirror {
+    animation: fadeUp3D 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* SPLIT-SCREEN 3D AUTH SHOWCASE */
+
+.auth-showcase {
+    position: relative;
+    overflow: hidden;
+    min-height: 360px;
+    border-radius: 24px;
+    padding: 40px 28px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, #4a1942 0%, #c2255c 48%, #ff8a65 100%);
+    background-size: 200% 200%;
+    animation: authGradient 9s ease infinite;
+    box-shadow: 0 22px 48px rgba(74, 25, 66, 0.28);
+    border: 2px solid rgba(255, 217, 199, 0.45);
+}
+
+@keyframes authGradient {
+    0%, 100% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+}
+
+#snow-canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+}
+
+.auth-showcase-content {
+    position: relative;
+    z-index: 1;
+}
+
+.auth-logo-3d {
+    width: 84px;
+    height: 84px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2.5rem;
+    color: #fff;
+    background: linear-gradient(145deg, #ffd166, #c2255c);
+    box-shadow: 0 14px 30px rgba(0, 0, 0, 0.28), inset 0 2px 6px rgba(255, 255, 255, 0.55);
+    animation: floatLogo3D 4s ease-in-out infinite;
+}
+
+@keyframes floatLogo3D {
+    0%, 100% { transform: translateY(0) rotateY(0deg); }
+    50% { transform: translateY(-10px) rotateY(18deg); }
+}
+
+.auth-brand-title {
+    color: #fff;
+    font-size: 3rem;
+    text-shadow: 0 6px 18px rgba(0, 0, 0, 0.28);
+}
+
+.auth-brand-sub {
+    letter-spacing: 0.24em;
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: #ffd9c7;
+}
+
+.auth-brand-desc {
+    max-width: 380px;
+    color: rgba(255, 255, 255, 0.92);
+    font-size: 1rem;
+}

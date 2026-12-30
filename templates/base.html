@@ -2,6 +2,7 @@
 <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Nunito+Sans:wght@400;700&display=swap" rel="stylesheet">
 <link href="/static/style.css" rel="stylesheet"></head><body>
+<canvas id="bg-3d" aria-hidden="true"></canvas>
 <nav class="navbar navbar-expand-lg navbar-dark"><div class="container"><a class="navbar-brand" href="/">✿ Glow Studio</a>
 <button class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#n" aria-label="Menu"><span class="navbar-toggler-icon"></span></button>
 <div class="collapse navbar-collapse" id="n"><div class="navbar-nav ms-auto">
@@ -52,4 +53,10 @@
     </div>
   </div>
 </footer>
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script></body></html>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+(()=>{const c=document.getElementById('bg-3d');if(!c)return;const x=c.getContext('2d');let w,h,pts=[];const cols=['rgba(194,37,92,0.22)','rgba(184,137,43,0.20)','rgba(74,25,66,0.16)','rgba(255,190,165,0.28)'];const rs=()=>{w=c.width=innerWidth;h=c.height=innerHeight};addEventListener('resize',rs);rs();for(let i=0;i<36;i++)pts.push({x:Math.random()*w,y:Math.random()*h,z:Math.random()*0.8+0.2,r:Math.random()*28+10,vx:(Math.random()-0.5)*0.45,vy:(Math.random()-0.5)*0.35,c:cols[i%cols.length]});const draw=()=>{x.clearRect(0,0,w,h);for(const p of pts){p.x+=p.vx*p.z;p.y+=p.vy*p.z;if(p.x<-60)p.x=w+60;if(p.x>w+60)p.x=-60;if(p.y<-60)p.y=h+60;if(p.y>h+60)p.y=-60;const g=x.createRadialGradient(p.x,p.y,2,p.x,p.y,p.r*p.z*1.8);g.addColorStop(0,p.c);g.addColorStop(1,'rgba(255,248,245,0)');x.fillStyle=g;x.beginPath();x.arc(p.x,p.y,p.r*p.z*1.8,0,Math.PI*2);x.fill();}requestAnimationFrame(draw)};draw();
+document.querySelectorAll('.service,.panel,.mirror').forEach(el=>{el.addEventListener('mousemove',e=>{const r=el.getBoundingClientRect();const rx=((e.clientY-r.top)/r.height-0.5)*-7;const ry=((e.clientX-r.left)/r.width-0.5)*7;el.style.transform=`perspective(900px) rotateX(${rx}deg) rotateY(${ry}deg) translateY(-6px)`;});el.addEventListener('mouseleave',()=>{el.style.transform='';});});
+})();
+</script>
+</body></html>
